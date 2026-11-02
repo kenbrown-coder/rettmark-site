@@ -300,6 +300,59 @@
       "manufacturerListPrice": "$375.00"
     },
     {
+      "id": "282527045",
+      "title": "HHDG Stealth SR-1",
+      "href": "https://huntershdgold.com/store/HHDG-Stealth-SR-1-p282527045",
+      "imageRemote": "https://d2j6dbq0eux0bg.cloudfront.net/images/44452154/products/282527045/5774369365.jpg",
+      "price": "$375.00",
+      "subtitle": "",
+      "retailPriceDisplay": "$299.99",
+      "retailPriceNum": "299.99",
+      "imageLocal": "assets/hhdg/282527045.jpg",
+      "localPage": "hhdg-stealth-sr-1.html",
+      "galleryLocal": [
+        "assets/hhdg/282527045_g0.jpg",
+        "assets/hhdg/282527045_g1.jpg",
+        "assets/hhdg/282527045_g2.jpg",
+        "assets/hhdg/282527045_g3.jpg",
+        "assets/hhdg/282527045_g4.jpg",
+        "assets/hhdg/282527045_g5.jpg",
+        "assets/hhdg/282527045_g6.jpg",
+        "assets/hhdg/282527045_g7.jpg",
+        "assets/hhdg/282527045_g8.jpg",
+        "assets/hhdg/282527045_g9.jpg",
+        "assets/hhdg/282527045_g10.jpg",
+        "assets/hhdg/282527045_g11.jpg",
+        "assets/hhdg/282527045_g12.jpg",
+        "assets/hhdg/282527045_g13.jpg",
+        "assets/hhdg/282527045_g14.jpg",
+        "assets/hhdg/282527045_g15.jpg",
+        "assets/hhdg/282527045_g16.jpg",
+        "assets/hhdg/282527045_g17.jpg"
+      ],
+      "optionGroups": [
+        {
+          "title": "Color / Size",
+          "choices": [
+            "Stealth"
+          ]
+        },
+        {
+          "title": "Lens",
+          "choices": [
+            "Hunters HD Gold™",
+            "Hunters HD Ruby™",
+            "AktiveBlu™"
+          ]
+        }
+      ],
+      "frameChoiceImages": {
+        "Stealth": "assets/hhdg/282527045_frame_0_stealth.jpg"
+      },
+      "manufacturerSku": "StealthSR-1",
+      "manufacturerListPrice": "$375.00"
+    },
+    {
       "id": "282518112",
       "title": "HHDG Gauge",
       "href": "https://huntershdgold.com/store/HHDG-Gauge-p282518112",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-30T23:18:14.537677Z",
+  "generatedAt": "2026-11-02T17:14:48.901Z",
   "urlCount": 53,
   "byUrl": {
     "bag-kinetic-2-pistol-bag.html": {
@@ -248,6 +248,11 @@
       "source": "hhdg-frames.json"
     },
     "hhdg-slingshot.html": {
+      "priceCents": 29999,
+      "shippingClass": "glasses",
+      "source": "hhdg-frames.json"
+    },
+    "hhdg-stealth-sr-1.html": {
       "priceCents": 29999,
       "shippingClass": "glasses",
       "source": "hhdg-frames.json"
