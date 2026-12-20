@@ -2602,7 +2602,9 @@ html.age-gate-pending body::before {
 
 /* FAQ hub + multi-page topics */
 .faq-hub {
-  margin-top: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  max-width: 760px;
+  margin: 8px auto 0;
 }
 
 .faq-page-intro {

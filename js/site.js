@@ -160,11 +160,26 @@
 
   var CART_KEY = "rettmark_cart_v1";
 
+  function isDiscontinuedCartItem(item) {
+    if (!item || typeof item !== "object") return true;
+    var u = String(item.url || "").trim().toLowerCase();
+    var base = u.split("?")[0].split("#")[0].split("/").pop() || "";
+    if (/^(case-|bag-)/.test(base)) return true;
+    return false;
+  }
+
   function readCart() {
     try {
       var raw = localStorage.getItem(CART_KEY);
       var cart = raw ? JSON.parse(raw) : [];
-      return Array.isArray(cart) ? cart : [];
+      if (!Array.isArray(cart)) return [];
+      var cleaned = cart.filter(function (item) { return !isDiscontinuedCartItem(item); });
+      if (cleaned.length !== cart.length) {
+        try {
+          localStorage.setItem(CART_KEY, JSON.stringify(cleaned));
+        } catch (e2) {}
+      }
+      return cleaned;
     } catch (e) {
       return [];
     }
@@ -206,31 +221,6 @@
       el.setAttribute("aria-label", "Shopping cart, " + count + " items");
     });
   }
-
-  function enhanceJpDealerFooter() {
-    var footerBits = document.querySelectorAll(".site-footer > div");
-    footerBits.forEach(function (el) {
-      if (el.id === "inventory-last-updated") return;
-      var html = el.innerHTML;
-      if (!html || html.indexOf("JP Enterprises") !== -1) return;
-      if (
-        html.indexOf("authorized Condition1 dealer") === -1 &&
-        html.indexOf("Authorized Condition1 dealer") === -1
-      ) {
-        return;
-      }
-      el.innerHTML = html
-        .replace(
-          "An authorized Condition1 dealer.",
-          "Official JP Enterprises retailer · An authorized Condition1 dealer."
-        )
-        .replace(
-          "Authorized Condition1 dealer",
-          "Official JP Enterprises retailer · Authorized Condition1 dealer"
-        );
-    });
-  }
-  enhanceJpDealerFooter();
 
   function showToast(message) {
     var el = document.getElementById("site-toast");
@@ -310,15 +300,12 @@
   function selectedVariantDetails() {
     var sku =
       (document.getElementById("variant-sku") && document.getElementById("variant-sku").textContent) ||
-      (document.getElementById("bag-sku") && document.getElementById("bag-sku").textContent) ||
       "";
     var color =
       (document.getElementById("variant-color") && document.getElementById("variant-color").textContent) ||
-      (document.getElementById("bag-color") && document.getElementById("bag-color").textContent) ||
       "";
     var img =
       (document.getElementById("product-hero-img") && document.getElementById("product-hero-img").getAttribute("src")) ||
-      (document.getElementById("bag-hero-img") && document.getElementById("bag-hero-img").getAttribute("src")) ||
       "";
     return { sku: (sku || "").trim(), color: (color || "").trim(), image: img || "" };
   }
@@ -429,406 +416,6 @@
   }
 
   initCart();
-
-  function loadInventory() {
-    var inventorySnapshot = null;
-    var variantDocClickAttached = false;
-
-    function toInt(n) {
-      var x = parseInt(n, 10);
-      return isNaN(x) ? 0 : x;
-    }
-
-    function getQty(inv, sku) {
-      if (!sku) return 0;
-      var items = inv && inv.items;
-      var entry = items && items[sku];
-      if (entry && typeof entry.qty !== "undefined") return toInt(entry.qty);
-
-      // Back-compat: older schema used status strings.
-      if (entry && entry.status === "in_stock") return 1;
-      return 0;
-    }
-
-    function getStatus(inv, sku) {
-      // Policy: if qty == 0, we accept special orders (charge now, order to fulfill).
-      return getQty(inv, sku) > 0 ? "in_stock" : "backorder";
-    }
-
-    function renderBadge(el, status) {
-      if (!el) return;
-      el.classList.remove("is-in-stock", "is-out", "is-special-order", "is-preorder");
-      if (status === "in_stock") {
-        el.textContent = "In stock";
-        el.classList.add("is-in-stock");
-      } else if (status === "backorder") {
-        el.textContent = "Special order";
-        el.classList.add("is-special-order");
-      } else {
-        el.textContent = "Out of stock";
-        el.classList.add("is-out");
-      }
-    }
-
-    function renderBadgeWithQty(el, status, qty) {
-      renderBadge(el, status);
-      if (status === "in_stock") {
-        el.textContent = "In stock (" + qty + ")";
-      }
-    }
-
-    function renderCta(cta, status) {
-      if (!cta) return;
-      if (status === "in_stock") cta.textContent = "Add to cart";
-      else if (status === "backorder") cta.textContent = "Special order";
-      else cta.textContent = "Out of stock";
-    }
-
-    function applyInventory(inv) {
-      inventorySnapshot = inv;
-
-      // Catalog cards
-      var cards = document.querySelectorAll("[data-stock-badge]");
-      cards.forEach(function (el) {
-        var sku = el.getAttribute("data-sku") || (el.closest("[data-sku]") && el.closest("[data-sku]").getAttribute("data-sku")) || "";
-        var qty = getQty(inv, sku);
-        var status = qty > 0 ? "in_stock" : "backorder";
-        renderBadgeWithQty(el, status, qty);
-      });
-
-      // Product pages — prefer live selection (#variant-sku / #bag-sku) so stock matches if inventory
-      // loads after the shopper already picked a color (badge data-sku may still be the default).
-      function currentProductPageSku() {
-        var vs = document.getElementById("variant-sku");
-        var bs = document.getElementById("bag-sku");
-        var t = (vs && vs.textContent) || (bs && bs.textContent) || "";
-        return String(t || "").trim();
-      }
-
-      var statusEls = document.querySelectorAll("[data-stock-status]");
-      statusEls.forEach(function (el) {
-        var sku = currentProductPageSku() || el.getAttribute("data-sku") || "";
-        if (sku) el.setAttribute("data-sku", sku);
-        var qty = getQty(inv, sku);
-        var status = qty > 0 ? "in_stock" : "backorder";
-        renderBadgeWithQty(el, status, qty);
-      });
-
-      var ctaEls = document.querySelectorAll("[data-stock-cta]");
-      ctaEls.forEach(function (el) {
-        // Prefer currently-selected SKU in the page, if present.
-        var sku =
-          (document.getElementById("variant-sku") && document.getElementById("variant-sku").textContent) ||
-          (document.getElementById("bag-sku") && document.getElementById("bag-sku").textContent) ||
-          (document.querySelector("[data-stock-status]") && document.querySelector("[data-stock-status]").getAttribute("data-sku")) ||
-          "";
-        sku = (sku || "").trim();
-        var qty = getQty(inv, sku);
-        var status = qty > 0 ? "in_stock" : "backorder";
-        renderCta(el, status);
-      });
-
-      if (!variantDocClickAttached) {
-        variantDocClickAttached = true;
-        document.addEventListener("click", function (e) {
-          var invNow = inventorySnapshot;
-          if (!invNow) return;
-          var btn = e.target && e.target.closest && e.target.closest(".variant-chip");
-          if (!btn) return;
-          var sku = (btn.getAttribute("data-variant-sku") || "").trim();
-          if (!sku) return;
-          var qty = getQty(invNow, sku);
-          var status = qty > 0 ? "in_stock" : "backorder";
-
-          var badge = document.querySelector("[data-stock-status]");
-          if (badge) {
-            badge.setAttribute("data-sku", sku);
-            renderBadgeWithQty(badge, status, qty);
-          }
-          var cta = document.querySelector("[data-stock-cta]");
-          renderCta(cta, status);
-        });
-      }
-    }
-
-    function parseCsv(text) {
-      var lines = (text || "").split(/\r?\n/).filter(function (l) { return l.trim().length; });
-      if (!lines.length) return null;
-      var header = lines[0].split(",").map(function (h) { return h.trim().toLowerCase(); });
-      var skuIdx = header.indexOf("sku");
-      var qtyIdx = header.indexOf("qty");
-      if (skuIdx === -1 || qtyIdx === -1) return null;
-
-      var items = {};
-      for (var i = 1; i < lines.length; i++) {
-        var cols = lines[i].split(",");
-        var sku = (cols[skuIdx] || "").trim();
-        if (!sku) continue;
-        var qty = toInt((cols[qtyIdx] || "").trim());
-        items[sku] = { qty: qty };
-      }
-      return { items: items };
-    }
-
-    /** Case product pages: color <select id="case-color-select"> (same UX as HHDG glasses dropdowns). */
-    function initCaseColorSelectors() {
-      var sel = document.getElementById("case-color-select");
-      if (!sel) return;
-      var hero = document.getElementById("product-hero-img");
-      var skuEl = document.getElementById("variant-sku");
-      var colorEl = document.getElementById("variant-color");
-      if (!hero || !skuEl || !colorEl) return;
-
-      function applyFromSelect() {
-        var opt = sel.options[sel.selectedIndex];
-        if (!opt) return;
-        var sku = (opt.value || "").trim();
-        var img = opt.getAttribute("data-img") || "";
-        var alt = opt.getAttribute("data-alt") || hero.alt;
-        var label = (opt.getAttribute("data-label") || opt.textContent || "").trim();
-        if (img) hero.src = img;
-        hero.alt = alt;
-        skuEl.textContent = sku;
-        colorEl.textContent = label;
-
-        var invNow = inventorySnapshot;
-        if (invNow && sku) {
-          var qty = getQty(invNow, sku);
-          var status = qty > 0 ? "in_stock" : "backorder";
-          var badge = document.querySelector("[data-stock-status]");
-          if (badge) {
-            badge.setAttribute("data-sku", sku);
-            renderBadgeWithQty(badge, status, qty);
-          }
-          var cta = document.querySelector("[data-stock-cta]");
-          renderCta(cta, status);
-        } else if (sku) {
-          var badgeOnly = document.querySelector("[data-stock-status]");
-          if (badgeOnly) badgeOnly.setAttribute("data-sku", sku);
-        }
-      }
-
-      sel.addEventListener("change", applyFromSelect);
-      applyFromSelect();
-    }
-
-    initCaseColorSelectors();
-
-    // Prefer spreadsheet-friendly CSV; fall back to JSON.
-    fetch("/inventory.csv", { cache: "no-store" })
-      .then(function (r) {
-        try {
-          var lm = r.headers && r.headers.get && r.headers.get("last-modified");
-          if (lm) {
-            setInventoryLastUpdated(lm);
-          }
-        } catch (e) {}
-        return r.ok ? r.text() : "";
-      })
-      .then(function (csvText) {
-        var inv = parseCsv(csvText);
-        if (inv) {
-          applyInventory(inv);
-          return true;
-        }
-        return false;
-      })
-      .then(function (csvWorked) {
-        if (csvWorked) return;
-        return fetch("/inventory.json", { cache: "no-store" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (inv) { if (inv) applyInventory(inv); });
-      })
-      .catch(function () {});
-  }
-
-  function setInventoryLastUpdated(lastModifiedHeader) {
-    var date = new Date(lastModifiedHeader);
-    if (!date || isNaN(date.getTime())) return;
-
-    var formatted = date.toLocaleString(undefined, { year: "numeric", month: "short", day: "2-digit" });
-
-    var footerLegal = document.querySelector(".site-footer-legal");
-    var footer = footerLegal || document.querySelector(".site-footer");
-    if (!footer) return;
-
-    var existing = document.getElementById("inventory-last-updated");
-    if (existing) return;
-
-    var el = document.createElement("div");
-    el.id = "inventory-last-updated";
-    el.className = "inventory-updated";
-    el.textContent = "Inventory last updated: " + formatted;
-
-    if (footerLegal) footerLegal.appendChild(el);
-    else footer.appendChild(el);
-  }
-
-  loadInventory();
-
-  function initCasesHelpers() {
-    if (!document.body || !document.body.classList.contains("page-cases")) return;
-
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "back-to-top";
-    btn.setAttribute("aria-label", "Back to top");
-    btn.textContent = "Top";
-    document.body.appendChild(btn);
-
-    function onScroll() {
-      if (window.scrollY > 640) btn.classList.add("is-visible");
-      else btn.classList.remove("is-visible");
-    }
-
-    btn.addEventListener("click", function () {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
-
-  initCasesHelpers();
-
-  /** Cycle Condition1 catalog thumbnails by case size (leading inches in data-title, e.g. all 55" share one rotation). */
-  function initCasesCatalogThumbColors() {
-    if (!document.body || !document.body.classList.contains("page-cases")) return;
-    var catalog = document.querySelector(".cases-catalog");
-    if (!catalog) return;
-
-    var colorSlugs = [
-      "black",
-      "blue",
-      "tan",
-      "flat-dark-earth",
-      "ranger-green",
-      "orange",
-      "red",
-      "g-metal-gray",
-      "pink",
-      "yellow",
-    ];
-    var counts = Object.create(null);
-
-    function attachThumbFallback(img, primaryUrl, fallbackUrl) {
-      var phase = 0;
-      function onThumbErr() {
-        phase += 1;
-        if (phase === 1) {
-          if (/\.png$/i.test(primaryUrl)) {
-            img.src = primaryUrl.replace(/\.png$/i, ".jpg");
-            return;
-          }
-          if (/\.jpg$/i.test(primaryUrl)) {
-            img.src = primaryUrl.replace(/\.jpg$/i, ".png");
-            return;
-          }
-        }
-        img.src = fallbackUrl;
-        img.removeEventListener("error", onThumbErr);
-      }
-      function onThumbOk() {
-        img.removeEventListener("error", onThumbErr);
-        img.removeEventListener("load", onThumbOk);
-      }
-      img.addEventListener("error", onThumbErr, false);
-      img.addEventListener("load", onThumbOk, false);
-    }
-
-    var cards = catalog.querySelectorAll("article.product-card");
-    for (var i = 0; i < cards.length; i++) {
-      var article = cards[i];
-      var title = article.getAttribute("data-title") || "";
-      var sizeMatch = title.match(/^(\d+)"/);
-      if (!sizeMatch) continue;
-      var sizeKey = sizeMatch[1];
-      var idx = counts[sizeKey];
-      if (typeof idx !== "number") idx = 0;
-      counts[sizeKey] = idx + 1;
-
-      var slug = colorSlugs[idx % colorSlugs.length];
-      if (slug === "black") continue;
-
-      var img = article.querySelector("img.ph-thumb-img");
-      if (!img) continue;
-      var orig = img.getAttribute("src");
-      if (!orig || !/-black\.(jpg|png)$/i.test(orig)) continue;
-
-      var colored = orig.replace(/-black\.(jpg|png)$/i, "-" + slug + ".$1");
-      if (colored === orig) continue;
-
-      attachThumbFallback(img, colored, orig);
-      img.src = colored;
-    }
-  }
-
-  initCasesCatalogThumbColors();
-
-  function initCasesSearchAndFilter() {
-    if (!document.body || !document.body.classList.contains("page-cases")) return;
-
-    var search = document.getElementById("cases-search");
-    var filter = document.getElementById("cases-filter");
-    if (!search && !filter) return;
-
-    function normalize(s) {
-      return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
-    }
-
-    function apply() {
-      var q = normalize(search && search.value);
-      var cat = (filter && filter.value) || "";
-
-      var sections = Array.prototype.slice.call(document.querySelectorAll(".cases-section"));
-      sections.forEach(function (sec) {
-        var details = sec.querySelector(".cases-accordion");
-        var id = details && details.getAttribute("id");
-        var inCategory = !cat || id === cat;
-
-        var anyVisible = false;
-        var cards = Array.prototype.slice.call(sec.querySelectorAll(".product-card"));
-        cards.forEach(function (card) {
-          var hay = normalize(
-            (card.getAttribute("data-title") || "") + " " +
-            (card.getAttribute("data-variant") || "") + " " +
-            (card.textContent || "")
-          );
-          var matches = !q || hay.indexOf(q) !== -1;
-          var show = inCategory && matches;
-          card.style.display = show ? "" : "none";
-          if (show) anyVisible = true;
-        });
-
-        sec.style.display = anyVisible ? "" : "none";
-        if (details) {
-          if (cat && id === cat) details.open = true;
-          if (q && anyVisible) details.open = true;
-        }
-      });
-    }
-
-    if (search) search.addEventListener("input", apply);
-    if (filter) filter.addEventListener("change", apply);
-    apply();
-  }
-
-  initCasesSearchAndFilter();
-
-  function initSupplyNotice() {
-    var dlg = document.getElementById("supply-notice");
-    if (!dlg || typeof dlg.showModal !== "function") return;
-    if (ageGateIsBlocking()) {
-      window.addEventListener("rettmark-age-ok", function showSupplyAfterAge() {
-        window.removeEventListener("rettmark-age-ok", showSupplyAfterAge);
-        dlg.showModal();
-      });
-      return;
-    }
-    dlg.showModal();
-  }
-
-  initSupplyNotice();
 
   function initNotifyFormTurnstile() {
     var siteKey =

@@ -199,11 +199,9 @@ def write_shooting_page(products: list[dict]) -> None:
       <img src="assets/logo-rm.png" alt="Rettmark" width="512" height="512" decoding="async" />
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="firearms.html">Firearms</a>
-      <a href="cases.html">Cases &amp; Bags</a>
-      <a href="shooting-glasses.html" aria-current="page">Shooting Glasses</a>
-      <a href="contact.html">Contact</a>
+      <a href="JP">JP Rifles</a>
+      <a href="shooting-glasses.html" aria-current="page">Hunters HD Gold</a>
+      <a href="civilian-medical.html">Civilian Medical</a>
     </nav>
     <a class="cart-pill" href="cart.html" title="Shopping cart" aria-label="Shopping cart, 0 items">Cart <span class="cart-count">0</span></a>
   </header>
@@ -237,7 +235,7 @@ def write_shooting_page(products: list[dict]) -> None:
 
       <footer class="site-footer">
         <img src="assets/logo-rm.png" alt="" width="512" height="512" decoding="async" />
-        <div>© <span id="year"></span> Rettmark Firearms · <a class="contact-link" href="https://rettmarkfirearms.com/" style="margin-top:0">rettmarkfirearms.com</a> · Authorized Condition1 dealer · Hunters HD Gold authorized dealer.</div>
+        <div>© <span id="year"></span> Rettmark Firearms · <a class="contact-link" href="https://rettmarkfirearms.com/" style="margin-top:0">rettmarkfirearms.com</a> · Official JP Enterprises retailer · Hunters HD Gold authorized dealer.</div>
       </footer>
     </div>
   </div>

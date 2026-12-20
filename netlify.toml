@@ -69,16 +69,6 @@
 
 # Pretty URLs (make /page work even when deploying as static HTML)
 [[redirects]]
-  from = "/cases"
-  to = "/cases.html"
-  status = 200
-
-[[redirects]]
-  from = "/bags"
-  to = "/cases.html"
-  status = 301
-
-[[redirects]]
   from = "/shooting-glasses"
   to = "/shooting-glasses.html"
   status = 200
@@ -194,6 +184,42 @@
 [[redirects]]
   from = "/hhdg-signature-series"
   to = "/shooting-glasses.html"
+  status = 301
+
+# Discontinued catalog sections
+[[redirects]]
+  from = "/cases"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/cases.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/bags"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/bags.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/bag-kinetic-2-pistol-bag.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/faq/condition1.html"
+  to = "/faq/index.html"
+  status = 301
+
+[[redirects]]
+  from = "/faq/condition1"
+  to = "/faq/index.html"
   status = 301
 
 # Security headers (CSP allows Google Fonts, Turnstile, Authorize.Net; notify form is same-origin only).

@@ -64,7 +64,7 @@ for (var i = 0; i < files.length; i++) {
   var pri =
     f === "index.html"
       ? "1.0"
-      : /^(bags|cases|contact|jp|shooting-glasses)\.html$/.test(f)
+      : /^(contact|jp|shooting-glasses)\.html$/.test(f)
         ? "0.9"
         : f.indexOf("faq/") === 0 || f.indexOf("policies/") === 0
           ? f === "faq/index.html" || f === "policies/index.html"

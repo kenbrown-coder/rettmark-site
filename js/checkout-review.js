@@ -308,7 +308,7 @@
       bits.push(
         "This code includes " +
           stackPct +
-          "% off eligible cases and bags, but your cart has no qualifying lines (HHDG frames are excluded from that discount)."
+          "% off eligible merchandise, but your cart has no qualifying lines (Hunters HD Gold frames are excluded from that discount)."
       );
     }
     if (bits.length === 0) {
@@ -714,7 +714,7 @@
                 );
               } else {
                 showCodeHint(
-                  "Code accepted, but nothing changed on this total. Merchandise discounts exclude Hunters HD Gold frames (10% applies to cases/bags only). Confirm your private GitHub discount file matches data/discount-codes.local.txt and redeploy the site if functions are outdated.",
+                  "Code accepted, but nothing changed on this total. Merchandise discounts exclude Hunters HD Gold frames.",
                   true
                 );
               }
