@@ -75,8 +75,8 @@
 
 [[redirects]]
   from = "/JP"
-  to = "/jp.html"
-  status = 200
+  to = "/jp"
+  status = 301
 
 [[redirects]]
   from = "/jp"
@@ -85,28 +85,28 @@
 
 [[redirects]]
   from = "/jp.html"
-  to = "/JP"
+  to = "/jp"
   status = 301
   force = true
 
 [[redirects]]
   from = "/firearms"
-  to = "/JP"
+  to = "/jp"
   status = 301
 
 [[redirects]]
   from = "/Firearms"
-  to = "/JP"
+  to = "/jp"
   status = 301
 
 [[redirects]]
   from = "/firearms.html"
-  to = "/JP"
+  to = "/jp"
   status = 301
 
 [[redirects]]
   from = "/jp-enterprises"
-  to = "/JP"
+  to = "/jp"
   status = 301
 
 [[redirects]]
@@ -128,6 +128,7 @@
   from = "/faq.html"
   to = "/faq/index.html"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/cart"

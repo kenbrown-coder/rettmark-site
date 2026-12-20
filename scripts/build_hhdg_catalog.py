@@ -188,6 +188,7 @@ def write_shooting_page(products: list[dict]) -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shooting Glasses | Rettmark Firearms</title>
   <meta name="description" content="{page_meta_esc}" />
+  <link rel="canonical" href="https://rettmarkfirearms.com/shooting-glasses.html" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 <body data-shield-anim="off">
@@ -195,11 +196,11 @@ def write_shooting_page(products: list[dict]) -> None:
   <div class="viewport-bg" role="presentation" aria-hidden="true"></div>
 
   <header class="site-header">
-    <a class="brand-rm" href="index.html" aria-label="Rettmark Firearms home">
+    <a class="brand-rm" href="/" aria-label="Rettmark Firearms home">
       <img src="assets/logo-rm.png" alt="Rettmark" width="512" height="512" decoding="async" />
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="JP">JP Rifles</a>
+      <a href="jp">JP Rifles</a>
       <a href="shooting-glasses.html" aria-current="page">Hunters HD Gold</a>
       <a href="civilian-medical.html">Civilian Medical</a>
     </nav>

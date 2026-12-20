@@ -15,6 +15,8 @@ var skip = new Set([
   "checkout-address.html",
   "checkout-review.html",
   "checkout-confirm.html",
+  "faq.html",
+  "jp-request-received.html",
   "order-success.html",
   "success.html",
   "unsubscribe.html"
@@ -59,7 +61,7 @@ for (var i = 0; i < files.length; i++) {
     f === "index.html"
       ? base + "/"
       : f === "jp.html"
-        ? base + "/JP"
+        ? base + "/jp"
         : base + "/" + encodeURI(f);
   var pri =
     f === "index.html"

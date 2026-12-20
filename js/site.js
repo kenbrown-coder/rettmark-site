@@ -78,6 +78,7 @@
     var dlg = document.createElement("dialog");
     dlg.id = "age-gate";
     dlg.className = "age-gate";
+    dlg.setAttribute("data-nosnippet", "");
     dlg.setAttribute("aria-labelledby", "age-gate-title");
     dlg.setAttribute("aria-describedby", "age-gate-desc");
     dlg.setAttribute("aria-modal", "true");

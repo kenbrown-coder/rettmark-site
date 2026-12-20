@@ -3,7 +3,6 @@
   <url><loc>https://rettmarkfirearms.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://rettmarkfirearms.com/civilian-medical.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rettmarkfirearms.com/contact.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://rettmarkfirearms.com/faq.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rettmarkfirearms.com/faq/general.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://rettmarkfirearms.com/faq/hunters-hd-gold.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://rettmarkfirearms.com/faq/index.html</loc><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -25,8 +24,7 @@
   <url><loc>https://rettmarkfirearms.com/hhdg-stealth-sr-1.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rettmarkfirearms.com/hhdg-vector-by-walker-s.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://rettmarkfirearms.com/hhdg-velocity.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rettmarkfirearms.com/jp-request-received.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://rettmarkfirearms.com/JP</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rettmarkfirearms.com/jp</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://rettmarkfirearms.com/policies/discount-promotion-policy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://rettmarkfirearms.com/policies/index.html</loc><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://rettmarkfirearms.com/policies/privacy-policy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
