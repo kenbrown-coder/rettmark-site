@@ -142,6 +142,11 @@
   status = 200
 
 [[redirects]]
+  from = "/checkout.html"
+  to = "/checkout-address.html"
+  status = 301
+
+[[redirects]]
   from = "/checkout-address"
   to = "/checkout-address.html"
   status = 200
