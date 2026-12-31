@@ -146,7 +146,7 @@ def card_html(p: dict) -> str:
     detail_target = ""
     src = html_lib.escape(p["imageLocal"])
     price = html_lib.escape(
-        p.get("retailPriceDisplay") or p.get("price") or "$299.99"
+        p.get("retailPriceDisplay") or p.get("price") or "$300.00"
     )
     sub = (p.get("subtitle") or "").strip()
     if sub:
@@ -269,8 +269,8 @@ def main() -> None:
     print("products:", len(products), "->", JSON_PATH)
 
     for p in products:
-        p["retailPriceDisplay"] = "$299.99"
-        p["retailPriceNum"] = "299.99"
+        p["retailPriceDisplay"] = "$300.00"
+        p["retailPriceNum"] = "300.00"
 
     download_images = _download_hhdg_images()
     for p in products:

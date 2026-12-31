@@ -1209,8 +1209,8 @@ def render_product_html(
     nav_current_shooting: bool = True,
 ) -> str:
     title_esc = html_lib.escape(p["title"])
-    retail_display = html_lib.escape(p.get("retailPriceDisplay") or "$299.99")
-    retail_num = html_lib.escape((p.get("retailPriceNum") or "299.99").strip())
+    retail_display = html_lib.escape(p.get("retailPriceDisplay") or "$300.00")
+    retail_num = html_lib.escape((p.get("retailPriceNum") or "300.00").strip())
     cart_variant = "HHDG frame"
     cart_variant_esc = html_lib.escape(cart_variant)
     local_page_esc = html_lib.escape(p.get("localPage") or "")

@@ -47,7 +47,7 @@ Checkout sends **gross** `shipping` to `discount-validate`; shipping credits are
 
 ## Platform rule (not configurable in JSON)
 
-**Hunters HD Gold** cart lines never receive **merchandise** percent/fixed discounts, **`merchandiseDiscountPercent`**, or **surcharges**. They are identified the same way as checkout shipping: `shippingClass === "glasses"` or product `url` containing `hhdg-`. Catalog pricing (e.g. **$299.99**) for those lines is therefore not reduced by merchandise-side promos. **Shipping credits** (`applyTo: shipping`) still apply to the order’s quoted shipping only (they do not change per-line item prices).
+**Hunters HD Gold** cart lines never receive **merchandise** percent/fixed discounts, **`merchandiseDiscountPercent`**, or **surcharges**. They are identified the same way as checkout shipping: `shippingClass === "glasses"` or product `url` containing `hhdg-`. Catalog pricing (e.g. **$300.00**) for those lines is therefore not reduced by merchandise-side promos. **Shipping credits** (`applyTo: shipping`) still apply to the order’s quoted shipping only (they do not change per-line item prices).
 
 ## Private mode
 
